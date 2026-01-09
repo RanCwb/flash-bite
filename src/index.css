@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #070816;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 800px at 10% 10%, rgba(124,58,237,.22), transparent 55%),
+    radial-gradient(1000px 700px at 90% 15%, rgba(34,197,94,.18), transparent 55%),
+    radial-gradient(900px 700px at 60% 90%, rgba(6,182,212,.16), transparent 60%),
+    var(--bg);
+  color: rgba(255,255,255,.92);
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl shadow-glow rounded-xl2;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-4 rounded-2xl border border-white/10
+    bg-white/5 text-white/90 transition active:translate-y-[1px] hover:bg-white/10;
+  }
+  .btn-primary {
+    @apply border-white/10 bg-gradient-to-br from-violet-600/95 to-cyan-400/60 shadow-glow;
+  }
+  .input {
+    @apply w-full h-11 px-4 rounded-2xl border border-white/10 bg-white/5 text-white/90
+    placeholder:text-white/40 outline-none focus:ring-2 focus:ring-violet-500/40;
+  }
+  .label {
+    @apply text-sm text-white/70;
+  }
+  .link {
+    @apply text-white/70 hover:text-white underline underline-offset-4 decoration-white/20;
+  }
+}
